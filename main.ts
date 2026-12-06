@@ -1,4 +1,7 @@
-// The Last Lighthouse Post — hand-in program (Node 22, standard library only).
+// The Last Lighthouse Post — a point-and-click adventure about the last
+// keeper of a storm-bound lighthouse, sorting the final mail, mending the
+// lamp, and deciding which letters the sea gets to keep.
+// Hand-in program (Node 22, standard library only).
 // Copies game/ and screenshots/ beside this file into the output directory
 // and writes dossier.json with the kit's vendored buildDossier, exactly as
 // the make.fun game kit requires. MAKEFUN_OUTPUT_DIR stands in for /output
@@ -8,6 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
+const GAME_TITLE = 'The Last Lighthouse Post';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
@@ -24,4 +28,4 @@ const caps = {
   game_path_max_bytes: 1000,
 };
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('dossier written for The Last Lighthouse Post');
+console.log(`dossier written for ${GAME_TITLE}`);
